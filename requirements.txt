@@ -1,0 +1,12 @@
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.9.1
+scipy==1.18.1
+tabulate==0.10.0
+torch==2.15.0
+lightgbm==4.7.0
+onnx==1.23.2
+onnxruntime==1.29.0
+skl2onnx==1.20.0
+onnxmltools==1.16.0
+matplotlib==3.11.2

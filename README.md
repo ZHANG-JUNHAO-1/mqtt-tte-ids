@@ -1,0 +1,84 @@
+# Lightweight MQTT Intrusion Detection: Logit Distillation vs. Teacher-Threshold Encoding
+
+Code and result files for the paper
+*"Does knowledge distillation help edge MQTT intrusion detection? A rigorous re-evaluation of lightweight models and teacher-threshold encoding"* (under review).
+
+The repository contains:
+
+- a leakage-aware evaluation protocol for **MQTTset** and **MQTT-IoT-IDS2020** (de-duplication and removal of label-conflicting feature vectors; encoders fitted on training data only);
+- LightGBM / random-forest teachers, shallow edge trees, and MLP / 1D-CNN students;
+- standard logit knowledge distillation (Hinton et al., 2015) with out-of-fold teacher probabilities;
+- **teacher-threshold encoding (TTE)**: the split thresholds of the LightGBM teacher are given to the student as a binary thermometer encoding;
+- end-to-end ONNX Runtime cost measurement (preprocessing and TTE inside the graph) plus device-independent cost (memory, MACs, comparisons);
+- all raw per-seed results used in the paper (`results/main/*.jsonl`).
+
+## Repository layout
+
+```
+src/
+  data.py            MQTTset loading, encoding and protocols (official / dedup)
+  data_ids2020.py    MQTT-IoT-IDS2020 bidirectional-flow loading and protocols (naive / dedup)
+  models.py          MLP and 1D-CNN students, FT-Transformer (not used in the paper)
+  train.py           tree teachers with out-of-fold soft labels, NN training (CE / KD)
+  tte.py             teacher-threshold encoder
+  run_main.py        main experiment (10 seeds, all models)
+  deploy_cost2.py    end-to-end deployment cost
+  summarize.py       mean +- std, per-class F1, paired tests
+  make_figures.py    paper figures
+results/
+  main/              per-seed results (JSON lines), summaries, deployment cost
+  figures/           paper figures (PDF + PNG)
+data/                put the datasets here (not redistributed, see data/README.md)
+```
+
+## Setup
+
+Tested with Python 3.13.
+
+```
+pip install -r requirements.txt
+```
+
+## Data
+
+The datasets are **not** included. Download them from the original sources and place them as described in [`data/README.md`](data/README.md).
+
+## Reproducing the paper
+
+Run from the `src` folder. `--n_jobs` sets the number of CPU threads (the paper results were produced with 1).
+
+```
+# Main experiment: 10 seeds, both protocols (Tables 4-6, Fig. 1)
+python run_main.py mqttset ../data/MQTTset ../results/main/mqttset.jsonl --seeds 0-9
+python run_main.py ids2020 ../data/MQTT-IoT-IDS2020 ../results/main/ids2020.jsonl --seeds 0-9
+
+# tcp.time_delta ablation (Table 8, Fig. 3)
+python run_main.py mqttset ../data/MQTTset ../results/main/mqttset_no_timedelta.jsonl --seeds 0-4 \
+    --drop tcp.time_delta --models edge_dt_depth10,mlp_ce,mlp_tte32_ce
+
+# Deployment cost (Table 7)
+python deploy_cost2.py ../data/MQTTset ../results/main/deploy_cost_e2e.json
+
+# Summaries and figures
+python summarize.py ../results/main/summary_mqttset.md ../results/main/mqttset.jsonl
+python summarize.py ../results/main/summary_ids2020.md ../results/main/ids2020.jsonl
+python make_figures.py ../results/main ../results/figures
+```
+
+`run_main.py` appends to the output file, so delete an existing `.jsonl` before re-running.
+Latency values depend on the machine; the device-independent columns of `deploy_cost_e2e.json` do not.
+
+## Note on the MQTTset example script
+
+The example script shipped with MQTTset (`processingdata_ml.py`) category-encodes the training and test
+files separately, so the same raw value can receive different integer codes in the two files.
+All encoders in this repository are fitted on the training partition only and then applied unchanged
+to validation and test data.
+
+## Citation
+
+If you use this code, please cite the paper (citation will be added after publication).
+
+## License
+
+Code: MIT (see `LICENSE`). The datasets keep their original licenses and terms of use.

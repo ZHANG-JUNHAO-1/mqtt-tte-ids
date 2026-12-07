@@ -1,0 +1,74 @@
+{
+  "mlp": {
+    "onnx_kb": 15.7,
+    "mean_us": 9.02,
+    "p50_us": 8.08,
+    "p99_us": 26.94,
+    "params": 3622,
+    "fp32_kb": 14.1,
+    "int8_kb": 3.5,
+    "macs": 3520,
+    "comparisons": 0
+  },
+  "cnn1d_thesis": {
+    "onnx_kb": 45.3,
+    "mean_us": 30.45,
+    "p50_us": 27.69,
+    "p99_us": 68.71,
+    "params": 11078,
+    "fp32_kb": 43.3,
+    "int8_kb": 10.8
+  },
+  "mlp_tte8": {
+    "onnx_kb": 34.4,
+    "mean_us": 11.7,
+    "p50_us": 10.89,
+    "p99_us": 30.73,
+    "params": 8102,
+    "fp32_kb": 32.0,
+    "int8_kb": 8.3,
+    "macs": 8000,
+    "comparisons": 70
+  },
+  "mlp_tte32": {
+    "onnx_kb": 63.4,
+    "mean_us": 20.77,
+    "p50_us": 18.88,
+    "p99_us": 50.66,
+    "params": 15206,
+    "fp32_kb": 60.3,
+    "int8_kb": 15.7,
+    "macs": 15104,
+    "comparisons": 181
+  },
+  "dt_depth10": {
+    "onnx_kb": 8.1,
+    "mean_us": 5.69,
+    "p50_us": 5.47,
+    "p99_us": 12.65,
+    "nodes": 119,
+    "comparisons": 2.1,
+    "approx_kb": 1.9
+  },
+  "lgbm_small_50x15": {
+    "onnx_kb": 318.6,
+    "mean_us": 12.11,
+    "p50_us": 10.26,
+    "p99_us": 29.37,
+    "trees": 300,
+    "nodes": 8686,
+    "comparisons": 687.2,
+    "approx_kb": 135.7
+  },
+  "lgbm_teacher_300x63": {
+    "onnx_kb": 6652.0,
+    "mean_us": 159.26,
+    "p50_us": 147.83,
+    "p99_us": 334.0,
+    "trees": 1800,
+    "nodes": 179714,
+    "comparisons": 7296.3,
+    "approx_kb": 2808.0
+  },
+  "_note": "x86 cloud CPU, ONNX Runtime 1.x, 1 thread, batch 1, 5 rounds x 3000 runs after 300 warm-up runs, median round reported; input = raw feature vector; NN graphs include preprocessing and TTE encoding. approx_kb for trees assumes 16 bytes per node (feature id, threshold, two child ids/leaf value)."
+}

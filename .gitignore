@@ -1,0 +1,7 @@
+# datasets are not redistributed - download them from the original sources
+data/*
+!data/README.md
+__pycache__/
+*.pyc
+*.onnx
+.ipynb_checkpoints/
