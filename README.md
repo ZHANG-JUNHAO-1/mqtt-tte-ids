@@ -68,6 +68,13 @@ python make_figures.py ../results/main ../results/figures
 `run_main.py` appends to the output file, so delete an existing `.jsonl` before re-running.
 Latency values depend on the machine; the device-independent columns of `deploy_cost_e2e.json` do not.
 
+The paper results were produced with single-threaded LightGBM (`--n_jobs 1`). With more threads, the order of floating-point
+summation changes, which can make the validation-based LightGBM configuration selection pick a different configuration for
+an occasional seed. In a full re-run with `--n_jobs 8` on a second machine, all model means stayed within 0.003 Macro-F1 of the
+reported values except the LightGBM teacher on the MQTT-IoT-IDS2020 de-duplicated protocol (0.0033, caused by one seed);
+all conclusions were unchanged. The latency values in `results/main/deploy_cost_e2e.json` were measured on an
+AMD Ryzen 7 7800X3D (ONNX Runtime, 1 thread, batch 1).
+
 ## Note on the MQTTset example script
 
 The example script shipped with MQTTset (`processingdata_ml.py`) category-encodes the training and test
