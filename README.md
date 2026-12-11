@@ -25,9 +25,12 @@ src/
   deploy_cost2.py    end-to-end deployment cost
   summarize.py       mean +- std, per-class F1, paired tests
   make_figures.py    paper figures
+  run_kd_sweep.py    distillation sensitivity to alpha and T (Appendix B)
+  summarize_kd_sweep.py  summary table for the sweep (Table B1)
 results/
   main/              per-seed results (JSON lines), summaries, deployment cost
   figures/           paper figures (PDF + PNG)
+  kd_sweep/          per-seed results and summary of the alpha x T sweep
 data/                put the datasets here (not redistributed, see data/README.md)
 ```
 
@@ -74,6 +77,24 @@ an occasional seed. In a full re-run with `--n_jobs 8` on a second machine, all 
 reported values except the LightGBM teacher on the MQTT-IoT-IDS2020 de-duplicated protocol (0.0033, caused by one seed);
 all conclusions were unchanged. The latency values in `results/main/deploy_cost_e2e.json` were measured on an
 AMD Ryzen 7 7800X3D (ONNX Runtime, 1 thread, batch 1).
+
+### Distillation hyperparameter sweep (Appendix B, Table B1)
+
+For each setting, the teacher and the non-distilled MLP are trained once per seed, followed by the distilled MLP
+for every alpha in {0.1, 0.3, 0.5, 0.7} and T in {1, 2, 4, 8} (alpha is the weight of the cross-entropy term).
+Each command is single-threaded by default; the four commands can run in parallel (each took under 1.5 hours on
+the machine above).
+
+```
+python run_kd_sweep.py mqttset ../data/MQTTset ../results/kd_sweep/sweep_mqttset_dedup.jsonl --protocols dedup
+python run_kd_sweep.py mqttset ../data/MQTTset ../results/kd_sweep/sweep_mqttset_official.jsonl --protocols official
+python run_kd_sweep.py ids2020 ../data/MQTT-IoT-IDS2020 ../results/kd_sweep/sweep_ids2020_dedup.jsonl --protocols dedup
+python run_kd_sweep.py ids2020 ../data/MQTT-IoT-IDS2020 ../results/kd_sweep/sweep_ids2020_naive.jsonl --protocols naive
+
+python summarize_kd_sweep.py ../results/kd_sweep/summary_kd_sweep.md ../results/kd_sweep/sweep_mqttset_dedup.jsonl \
+    ../results/kd_sweep/sweep_mqttset_official.jsonl ../results/kd_sweep/sweep_ids2020_dedup.jsonl \
+    ../results/kd_sweep/sweep_ids2020_naive.jsonl
+```
 
 ## Note on the MQTTset example script
 
