@@ -1,7 +1,22 @@
-# Lightweight MQTT Intrusion Detection: Logit Distillation vs. Teacher-Threshold Encoding
+# Rethinking Tree-to-Neural Knowledge Distillation for Edge MQTT Intrusion Detection
 
-Code and result files for the paper
-*"Does knowledge distillation help edge MQTT intrusion detection? A rigorous re-evaluation of lightweight models and teacher-threshold encoding"* (under review).
+Code and results for the manuscript *Rethinking Tree-to-Neural Knowledge Distillation for Edge MQTT Intrusion Detection: Data Leakage, Threshold Encoding, and Lightweight Baselines*.
+
+## Reproduce Table 9
+
+Run the following command from the repository root after setup. It uses the
+saved records for all 520 students and 40 teachers. No dataset download or
+retraining is required for this step.
+
+```sh
+python supplementary_experiments/reproduce.py --plots
+```
+
+See the [supplementary experiment guide](supplementary_experiments/README.md)
+for [Table 9](supplementary_experiments/results/table_9.csv), the five
+controls, paired tests and instructions for retraining.
+
+## Study overview
 
 The repository contains:
 
@@ -10,7 +25,7 @@ The repository contains:
 - standard logit knowledge distillation (Hinton et al., 2015) with out-of-fold teacher probabilities;
 - **teacher-threshold encoding (TTE)**: the split thresholds of the LightGBM teacher are given to the student as a binary thermometer encoding;
 - end-to-end ONNX Runtime cost measurement (preprocessing and TTE inside the graph) plus device-independent cost (memory, MACs, comparisons);
-- all raw per-seed results used in the paper (`results/main/*.jsonl`).
+- per-seed main results in `results/main/*.jsonl` and the separate encoding and model-size controls in `supplementary_experiments/results/`.
 
 ## Repository layout
 
@@ -31,6 +46,7 @@ results/
   main/              per-seed results (JSON lines), summaries, deployment cost
   figures/           paper figures (PDF + PNG)
   kd_sweep/          per-seed results and summary of the alpha x T sweep
+supplementary_experiments/  Table 9 controls, saved records and reproduction scripts
 data/                put the datasets here (not redistributed, see data/README.md)
 ```
 
