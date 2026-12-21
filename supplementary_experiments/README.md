@@ -75,9 +75,15 @@ logit distillation yielded little improvement in the main study.
 The archived training launcher uses Windows file locking. The training
 modules in `original_src/` are snapshots of the five main-study modules
 used for this run. Their exact bytes are recorded in the manifest.
-The original IDS2020 directory name in that manifest has a local suffix.
+
+The archived manifest uses the English folder name
+`MQTT-IoT-IDS2020 (IEEE DataPort, CSV Features)` for the five IDS2020 files.
+Their file hashes are unchanged. The `run` field retains the ID recorded
+during training, which used the original local paths. Recomputing it from
+the translated paths will give a different ID.
+
 The loader accepts a single `MQTT-IoT-IDS2020*` folder with the expected
-`biflow` files. Different relative paths change the run ID.
+`biflow` files.
 
 Follow [the dataset instructions](../data/README.md). From the repository
 root, test the installation with a short run and a resume check first.
