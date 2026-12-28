@@ -1,0 +1,13 @@
+dataset,label,clean_rows,distinct_without_timing
+MQTTset,ALL,107773,82390
+MQTTset,bruteforce,3340,48
+MQTTset,dos,90572,82144
+MQTTset,flood,241,87
+MQTTset,legitimate,7337,23
+MQTTset,malformed,3703,114
+MQTTset,slowite,2580,14
+IDS2020,ALL,206642,28186
+IDS2020,mqtt_bruteforce,14544,13981
+IDS2020,normal,177894,268
+IDS2020,scan,88,25
+IDS2020,sparta,14116,13915

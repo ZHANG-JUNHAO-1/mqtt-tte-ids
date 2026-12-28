@@ -1,0 +1,56 @@
+{
+  "classes": [
+    "legitimate",
+    "dos",
+    "bruteforce",
+    "malformed",
+    "slowite",
+    "flood"
+  ],
+  "units": "seconds",
+  "payload": "historical",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "method": "Historical full-feature cleaning. Keep all original cleaned rows sharing identical non-time patterns together. Group keys use signed log1p on float32 for all non-time columns. Holdout and validation sharing is checked after fit-only feature selection and standardization.",
+  "split": "Paired 63/7/30 target fractions. Draw 16384 seeded candidates for groups containing any non-DoS packet. Require all classes in all parts and protect fit feature variability. Minimize the sum over five non-DoS classes and 3 partitions of squared differences between assigned and target class fractions divided by target fraction. Four passes of single-group local improvement. DoS-only groups assigned by cumulative rows in independently shuffled order from the same seeded generator. No score-based choice.",
+  "purpose": "Sensitivity diagnostic conditioned on features not seen during fitting. Repeated overlapping splits on one cleaned sample, not an estimate for new sites or TCP flows.",
+  "models": [
+    "edge_dt_depth10",
+    "teacher_lgbm",
+    "mlp_ce",
+    "mlp_tte32_ce"
+  ],
+  "hyperparameters": {
+    "epochs": 60,
+    "patience": 12,
+    "bs": 512,
+    "lr": 0.002,
+    "wd": 0.0001
+  },
+  "source": {
+    "data.py": "9fb770b4e3b61123ce8a7246754dfacd6cfa95e4da408dc5cd93938f8f09f148",
+    "train.py": "c6343f5017535d6c96da661fa8678e38d17497af76b3473c0655b454d61cc36f",
+    "models.py": "39bbc0e39aa4229e7841f47e507c2a38d68724694f94d988a5424f9c013c24e7",
+    "tte.py": "8141fd9d2f317546ea17d5b491a87c927165d9930c3cf2f250683ceb4ebf5574"
+  },
+  "data": {
+    "MQTTset/Data/FINAL_CSV/train70_reduced.csv": "f41d52cc3d46efb32bac9a219a125a3061b70143a0d44265eed5774c543d49aa",
+    "MQTTset/Data/FINAL_CSV/test30_reduced.csv": "a5f68e0b76c4f6069dbb405164003a53ffab8076e1d8194e4ca3e6da2b5d3b7d"
+  },
+  "python": "3.13.18",
+  "versions": {
+    "pandas": "3.0.5",
+    "torch": "2.15.0",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1"
+  },
+  "script": "b10da70450edf4b87c719617cab6a7aaf5bbe4dc5f22eb193b5d2aa7e47c69c8",
+  "threads": 1
+}

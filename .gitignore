@@ -5,3 +5,11 @@ __pycache__/
 *.pyc
 *.onnx
 .ipynb_checkpoints/
+
+# Private, data-derived arrays and temporary files from revision runs
+/RP1_followup/local_cache/
+/RP1_followup/ids2020/scratch_*.npz
+/RP1_followup/**/job.lock
+/RP1_followup/**/*.part
+/RP1_20261228/**/job.lock
+/RP1_20261228/**/*.part

@@ -1,0 +1,8 @@
+Verified 40 confusion matrices, paired fit/validation/test indices and labels, all classes present, zero between-partition exact vector hits for float32, scaled and TTE-augmented inputs.
+          model  n_seeds  with_time_mean  with_time_sd  without_time_mean  without_time_sd  delta_mean  delta_sd  positive  zero  negative
+edge_dt_depth10        5        0.901021      0.037215           0.905576         0.029027   -0.004554  0.057908         2     0         3
+   teacher_lgbm        5        0.858811      0.042101           0.868382         0.029102   -0.009571  0.034005         2     1         2
+         mlp_ce        5        0.816470      0.036812           0.835003         0.029433   -0.018533  0.034111         2     0         3
+   mlp_tte32_ce        5        0.845231      0.032534           0.839090         0.045151    0.006142  0.047687         4     0         1
+  tte_minus_mlp        5        0.028761      0.056617           0.004087         0.016804    0.024674  0.057994         4     0         1
+Results are descriptive only. The same population is reused across seeds.

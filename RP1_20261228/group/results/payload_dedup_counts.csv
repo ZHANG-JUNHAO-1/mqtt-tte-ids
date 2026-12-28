@@ -1,0 +1,4 @@
+mode,unique_x,conflicting_x,conflict_rows,conflict_rows_test,surviving_rows,official_test_x_in_train,surviving_legitimate,surviving_dos,surviving_bruteforce,surviving_malformed,surviving_slowite,surviving_flood
+historical,108903,1130,111188,33616,107773,68780,7337,90572,3340,3703,2580,241
+zero_only,108508,1336,115924,35037,107172,68892,7337,90459,3321,3631,2185,239
+decimal_suffix,108008,1336,115924,35037,106672,68980,6837,90459,3321,3631,2185,239

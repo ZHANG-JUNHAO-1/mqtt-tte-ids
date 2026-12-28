@@ -1,0 +1,34 @@
+protocol unit          model  count     mean      std      min      max
+   dedup  sec independent_32     10 0.932223 0.003744 0.926665 0.937483
+   dedup  sec             kd     10 0.898287 0.005070 0.889037 0.904207
+   dedup  sec     matched_32     10 0.903473 0.003162 0.899455 0.908596
+   dedup  sec            raw     10 0.898981 0.005613 0.890935 0.907817
+   dedup  sec         tte_32     10 0.941567 0.004458 0.935882 0.949726
+   dedup   us independent_32     10 0.936882 0.004929 0.929749 0.945354
+   dedup   us             kd     10 0.926176 0.004901 0.917124 0.933327
+   dedup   us     matched_32     10 0.937057 0.006584 0.921568 0.944435
+   dedup   us            raw     10 0.929851 0.006626 0.918008 0.938838
+   dedup   us         tte_32     10 0.946454 0.004028 0.940565 0.952640
+official  sec independent_32     10 0.772606 0.008316 0.760023 0.780421
+official  sec             kd     10 0.682168 0.016291 0.657299 0.697642
+official  sec     matched_32     10 0.678593 0.015863 0.648494 0.702123
+official  sec            raw     10 0.683170 0.011126 0.662735 0.699042
+official  sec         tte_32     10 0.749045 0.014390 0.731375 0.776815
+official   us independent_32     10 0.777719 0.007170 0.765512 0.785704
+official   us             kd     10 0.774673 0.005562 0.760052 0.779833
+official   us     matched_32     10 0.776071 0.007112 0.761698 0.782526
+official   us            raw     10 0.775953 0.005413 0.761803 0.780374
+official   us         tte_32     10 0.781848 0.004708 0.769066 0.784907
+protocol               contrast      mean  wins        p     holm
+   dedup             MLP change  0.030870    10 0.001953 0.011719
+   dedup   TTE advantage change -0.025984     0 0.001953 0.011719
+   dedup          KD - MLP (us) -0.003675     2 0.064453 0.064453
+   dedup         TTE - MLP (us)  0.016603    10 0.001953 0.011719
+   dedup     TTE - matched (us)  0.009397     9 0.003906 0.011719
+   dedup TTE - independent (us)  0.009571     9 0.003906 0.011719
+official             MLP change  0.092783    10 0.001953 0.011719
+official   TTE advantage change -0.059981     0 0.001953 0.011719
+official          KD - MLP (us) -0.001279     3 0.193359 0.193359
+official         TTE - MLP (us)  0.005895    10 0.001953 0.011719
+official     TTE - matched (us)  0.005777     9 0.003906 0.011719
+official TTE - independent (us)  0.004128     7 0.027344 0.054688

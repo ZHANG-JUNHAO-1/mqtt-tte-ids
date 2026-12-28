@@ -2,6 +2,8 @@
 
 The datasets are not redistributed in this repository. Download them from the original sources.
 
+The paths below apply to the main experiments. For the additional capture CSVs, packet archive and parent-directory layout used by the revision studies, see the [reproduction guide](../REPRODUCTION.md).
+
 ## MQTTset
 
 - Paper: I. Vaccari et al., MQTTset, a new dataset for machine learning techniques on MQTT, *Sensors* 20(22):6578, 2020. https://doi.org/10.3390/s20226578

@@ -1,0 +1,13 @@
+partition,label,rows,literal_zero,decimal_zero,digit_pair_decimal,even_length_hex
+train,legitimate,115824,44727,0,904,70193
+train,dos,91156,53400,0,0,37756
+train,bruteforce,10150,10150,0,0,0
+train,malformed,7646,6385,0,0,1261
+train,slowite,6441,0,6441,0,0
+train,flood,429,220,0,0,209
+test,legitimate,49639,19285,0,383,29971
+test,dos,39077,22402,0,0,16675
+test,bruteforce,4351,4296,0,0,55
+test,malformed,3278,2762,0,0,516
+test,slowite,2761,0,2761,0,0
+test,flood,184,95,0,0,89

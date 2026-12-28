@@ -1,0 +1,21 @@
+Verified 40 DT10 scores, four-class support and overlap checks.
+Verified 20 neural partitions, matched support and zero pairwise overlap in grouped arms.
+group raw 0.938641 +/- 0.120394
+group teacher 0.826374 +/- 0.218736
+group tte 0.991675 +/- 0.008186
+group supervised 0.993622 +/- 0.00826
+group ple 0.991374 +/- 0.009295
+row raw 0.994876 +/- 0.001157
+row teacher 0.996144 +/- 0.001017
+row tte 0.997041 +/- 0.001019
+row supervised 0.997691 +/- 0.000835
+row ple 0.994871 +/- 0.001073
+group_minus_row raw mean -0.056235 p_holm 1.0
+group_minus_row teacher mean -0.16977 p_holm 0.52734375
+group_minus_row tte mean -0.005366 p_holm 0.52734375
+group_minus_row supervised mean -0.004069 p_holm 0.966796875
+group_minus_row ple mean -0.003498 p_holm 1.0
+group_tte_minus raw mean 0.053034 p_holm 1.0
+group_tte_minus supervised mean -0.001947 p_holm 0.0234375
+group_tte_minus ple mean 0.000302 p_holm 1.0
+Verified all 100 result records and eight paired comparisons.

@@ -1,0 +1,7 @@
+label,capture,capture_rows,capture_payload_blank,capture_payload_decimal,sampled_streams,included_rows,reduced_rows,unmatched_capture_attack_rows,unmatched_reduced_attack_rows
+dos,malaria.csv,130223,75792,0,15,130223,130233,0.0,10.0
+bruteforce,bruteforce.csv,14501,14446,0,1430,14501,14501,0.0,0.0
+malformed,malformed.csv,10924,9147,0,902,10924,10924,0.0,0.0
+slowite,slowite.csv,9202,9202,0,1024,9202,9202,0.0,0.0
+flood,flood.csv,613,315,0,1,0,613,0.0,0.0
+legitimate,legitimate_1w.csv,11915716,4607919,0,10,164850,165463,,

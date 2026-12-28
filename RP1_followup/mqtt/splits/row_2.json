@@ -1,0 +1,165 @@
+{
+ "protocol": "row",
+ "seed": 2,
+ "classes": [
+  "legitimate",
+  "dos",
+  "bruteforce",
+  "malformed",
+  "slowite"
+ ],
+ "features": [
+  "tcp.flags",
+  "tcp.time_delta",
+  "tcp.len",
+  "mqtt.conack.val",
+  "mqtt.conflag.cleansess",
+  "mqtt.conflag.passwd",
+  "mqtt.conflag.uname",
+  "mqtt.conflags",
+  "mqtt.dupflag",
+  "mqtt.hdrflags",
+  "mqtt.kalive",
+  "mqtt.len",
+  "mqtt.msgid",
+  "mqtt.msgtype",
+  "mqtt.proto_len",
+  "mqtt.protoname",
+  "mqtt.qos",
+  "mqtt.retain",
+  "mqtt.ver",
+  "mqtt.msg_bytes"
+ ],
+ "counts": [
+  [
+   93764,
+   79142,
+   9134,
+   6882,
+   5798
+  ],
+  [
+   632,
+   8810,
+   1016,
+   765,
+   646
+  ],
+  [
+   70454,
+   42271,
+   4351,
+   3277,
+   2758
+  ]
+ ],
+ "indices": [
+  "712f07c00bb2c4e68f13962fa69e93c2457c5194c8566021f1c3a65f9e9404ff",
+  "c59a6ec01a37b296ce00c36cc4db64276bb05c301c1996b7281c3d0fd41f83bf",
+  "9aad55abd1ac098b10972f11d4ae501de340fa7bacea4bae357c713c93f144f8"
+ ],
+ "hashes": [
+  "ae42ceb996866b6ca20bc56b426e3b8213edc0957615e2174b4e876b240b3093",
+  "366369a1b1f81a96d9d97ea36281c6a88e91dbbe7d8cb7cdb6135d7fd238315a",
+  "ccb082048d33d8ff86324b225d64d550b7e8a0ff117ab641ee458c35bc22d4f4"
+ ],
+ "labels": [
+  "d581fd671bd89cca6011452e186e8c133c07efbdf64b91196c0c7ce90ab6fb57",
+  "659a6cf597d4e78905586c77a19e5777b400ded8c79d2473772b0f89844febb5",
+  "a2f0241d125d72023f322d4d51714153badf45145a510e62c3fb240420603418"
+ ],
+ "streams": [
+  [
+   10,
+   15,
+   1430,
+   901,
+   1023
+  ],
+  [
+   10,
+   15,
+   760,
+   471,
+   492
+  ],
+  [
+   10,
+   15,
+   1381,
+   857,
+   983
+  ]
+ ],
+ "group_overlap": [
+  1747,
+  3244,
+  1671
+ ],
+ "train_val_test_groups": null,
+ "fold_hash": "23cf3682a59087b3b77b42d16f498c0d988864443f60c647ce3558daac72daff",
+ "fold_counts": [
+  [
+   18753,
+   15829,
+   1826,
+   1377,
+   1159
+  ],
+  [
+   18753,
+   15828,
+   1827,
+   1377,
+   1159
+  ],
+  [
+   18753,
+   15828,
+   1827,
+   1376,
+   1160
+  ],
+  [
+   18753,
+   15828,
+   1827,
+   1376,
+   1160
+  ],
+  [
+   18752,
+   15829,
+   1827,
+   1376,
+   1160
+  ]
+ ],
+ "fold_stream_intersection": [
+  2424,
+  2431,
+  2446,
+  2469,
+  2437
+ ],
+ "novel_counts": [
+  2170,
+  29082,
+  831,
+  961,
+  529
+ ],
+ "new_pattern_counts": [
+  0,
+  25521,
+  3,
+  10,
+  0
+ ],
+ "scaled_hashes": [
+  "38d911a6e42c3ce7dfa66cffcc808640f981a8e45fc51367b4bf82fb4351903b",
+  "be480e33d2dda5eb87b0d10db3958bd57c26ddd53cd14184da35f661d834dc18",
+  "2e3715795f9f1783eb3b85cf7ea70ae78383450bca1ce4bf0aba652bc1351e54"
+ ],
+ "run": "c77793c690cfd85d10f285fae4051ad546d7a3467bff7048ad6613e0d730e22f"
+}

@@ -1,0 +1,70 @@
+{
+ "source": {
+  "original_src/data.py": "9fb770b4e3b61123ce8a7246754dfacd6cfa95e4da408dc5cd93938f8f09f148",
+  "original_src/train.py": "c6343f5017535d6c96da661fa8678e38d17497af76b3473c0655b454d61cc36f",
+  "original_src/models.py": "39bbc0e39aa4229e7841f47e507c2a38d68724694f94d988a5424f9c013c24e7",
+  "matched_mlp.py": "f9a3506aa9b1ec6aecf3fe806e787f5c80f56fc0d5316f1a911805cd51116221",
+  "alternative_encoders.py": "9820b5ca2ba2d25d206e06fba1278e4de7bbb69a1004312001d3fb2c68f9ac34",
+  "original_src/tte.py": "8141fd9d2f317546ea17d5b491a87c927165d9930c3cf2f250683ceb4ebf5574"
+ },
+ "original_code_match": {
+  "original_src/data.py": true,
+  "original_src/train.py": true,
+  "original_src/models.py": true,
+  "matched_mlp.py": true,
+  "alternative_encoders.py": true,
+  "original_src/tte.py": true
+ },
+ "data": {
+  "MQTTset/Data/FINAL_CSV/train70_reduced.csv": "f41d52cc3d46efb32bac9a219a125a3061b70143a0d44265eed5774c543d49aa",
+  "MQTTset/Data/FINAL_CSV/test30_reduced.csv": "a5f68e0b76c4f6069dbb405164003a53ffab8076e1d8194e4ca3e6da2b5d3b7d"
+ },
+ "script": "45c517b99385b45be6c717d8bcfd4774908682e7d619dd7ec72b8029aef66c60",
+ "payload": "Strip decimal suffix on all digit-only payload strings before feature encoding. Rebuild splits and teachers.",
+ "python": "3.13.18",
+ "libs": {
+  "torch": "2.15.0",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "scipy": "1.18.1",
+  "lightgbm": "4.7.0",
+  "scikit-learn": "1.9.1"
+ },
+ "library_match": true,
+ "protocols": [
+  "official",
+  "dedup"
+ ],
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "models": [
+  "raw",
+  "kd",
+  "matched_32",
+  "tte_32",
+  "independent_32"
+ ],
+ "units": [
+  "sec",
+  "us"
+ ],
+ "hyperparameters": {
+  "epochs": 60,
+  "patience": 12,
+  "bs": 512,
+  "lr": 0.002,
+  "wd": 0.0001
+ },
+ "design": "Change only signed log1p input units for tcp.time_delta before training-only z scoring. Reselect teacher on validation and refit thresholds using normalized training rows. Same seed before initialization and training. KD uses five-fold OOF teacher targets (alpha=0.5, T=2).",
+ "tests": "Exploratory. Within each split protocol use one family of six two-sided signed-rank contrasts (Holm): MLP change, TTE-minus-MLP gap change, and on us: KD vs raw, TTE vs raw, TTE vs matched, TTE vs independent. Report all estimates. Seeds share data."
+}

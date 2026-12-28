@@ -1,2 +1,9 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Preserve the exact bytes recorded by the two experiment manifests.
+RP1_20261228/** -text
+RP1_followup/** -text
+CHECKSUMS.sha256 -text
+src/*.py text eol=lf
+verify_revision.py text eol=lf

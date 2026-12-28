@@ -2,6 +2,46 @@
 
 Code and results for the manuscript *Rethinking Tree-to-Neural Knowledge Distillation for Edge MQTT Intrusion Detection: Data Leakage, Threshold Encoding, and Lightweight Baselines*.
 
+## Check the revision results
+
+From the repository root, run these read-only checks with Python 3.11 or later.
+They use the standard library and saved records. No dataset download or training is required.
+
+```sh
+python -I -B verify_revision.py
+python -I -B RP1_20261228/verify.py
+```
+
+The first command checks both checksum lists, recalculates Macro-F1 from
+900 confusion matrices, verifies 58 paired contrasts and prints Tables 10(a),
+10(b) and 11. The second independently checks the 400 time-unit and payload
+runs, including matched initializations, split fingerprints and the 24
+contrasts that contribute to Table 10(b). These 400 runs are included in the
+900. The remaining 500 are follow-up evaluations. The same 200 reference
+records are reused for encoder comparisons without counting them as new runs.
+
+### Where to find each result
+
+| Manuscript | Saved records and analysis |
+| --- | --- |
+| Tables 1–2 and data cleaning | [Stage counts](RP1_20261228/protocol/stage_counts.csv), [official split](RP1_20261228/protocol/official_split.csv), [overlap](RP1_20261228/protocol/test_overlap.csv) and [depth-10 trees](RP1_20261228/protocol/tree_summary.csv) |
+| Tables 4–6 and Fig. 2 | [Main per-seed runs](results/main/), [paired tests](RP1_20261228/scaling/main_tests.csv) and [main comparison](results/figures/fig_main_comparison.png) |
+| Table 7 and Fig. 3 | [Deployment measurements](results/main/deploy_cost_e2e.json) and [accuracy versus size](results/figures/fig_accuracy_vs_size.png) |
+| Table 8, Fig. 4 and Section 5.5 | [Original timing ablation](results/main/mqttset_no_timedelta.jsonl), [remove time before cleaning](RP1_followup/ablation/summary.csv) and [hold out non-time patterns](RP1_followup/ablation/grouped/summary.csv) |
+| Section 5.6 | [Initial tree check](RP1_20261228/group/results/stream_summary.csv), [matched stream comparison](RP1_followup/mqtt/summary.csv) and [paired tests](RP1_followup/mqtt/tests.csv) |
+| Table 9 | [Encoding and capacity controls](supplementary_experiments/results/table_9.csv) |
+| Tables 10(a) and 10(b) | [Original payloads](RP1_20261228/scaling/scale_summary.csv) and [tests](RP1_20261228/scaling/scale_tests.csv), [normalized payloads](RP1_20261228/normalized/scale_summary.csv) and [tests](RP1_20261228/normalized/scale_tests.csv) |
+| Table 11 and Section 5.9 | [Six-class controls](RP1_followup/controls/tests.csv), [five-class streams](RP1_followup/mqtt/tests.csv) and [IDS2020 patterns](RP1_followup/ids2020/neural/contrasts.csv) |
+| Section 6.4 | [Scan-class concentration by partition](RP1_followup/ids2020/neural/pattern_support.csv) |
+| Appendix B | [Distillation sweep](results/kd_sweep/summary_kd_sweep.md) |
+
+For the new experiments, use the [reproduction guide](REPRODUCTION.md) for
+input layout, environment versions, command order and fresh runs. In particular,
+pass `--root` to `prepare.py` when using a custom data directory. The bundled
+study notes and logs retain their original bytes. The [follow-up results](RP1_followup/RESULTS.md)
+explain the comparison groups. Matched rows, TCP streams and IDS2020 feature
+patterns represent different evaluation designs.
+
 ## Reproduce Table 9
 
 Run the following command from the repository root after setup. It uses the
@@ -39,7 +79,7 @@ src/
   run_main.py        main experiment (10 seeds, all models)
   deploy_cost2.py    end-to-end deployment cost
   summarize.py       mean +- std, per-class F1, paired tests
-  make_figures.py    paper figures
+  make_figures.py    comparison, size and timing plots (Figs. 2-4)
   run_kd_sweep.py    distillation sensitivity to alpha and T (Appendix B)
   summarize_kd_sweep.py  summary table for the sweep (Table B1)
 results/
@@ -47,7 +87,11 @@ results/
   figures/           paper figures (PDF + PNG)
   kd_sweep/          per-seed results and summary of the alpha x T sweep
 supplementary_experiments/  Table 9 controls, saved records and reproduction scripts
-data/                put the datasets here (not redistributed, see data/README.md)
+RP1_20261228/        protocol, stream, time-unit and payload sensitivity experiments
+RP1_followup/        additional ablations, stream tests and encoder comparisons
+verify_revision.py   read-only checks for the two revision studies
+REPRODUCTION.md      input paths, dependencies and commands for revision experiments
+data/                local data for the main runs (see data/README.md)
 ```
 
 ## Setup
@@ -64,18 +108,18 @@ The datasets are **not** included. Download them from the original sources and p
 
 ## Reproducing the paper
 
-Run from the `src` folder. `--n_jobs` sets the number of CPU threads (the paper results were produced with 1).
+The following commands regenerate the original main results. Use a fresh working directory or a disposable checkout to preserve the archived outputs. Run from the `src` folder. `--n_jobs` sets the number of CPU threads (the paper results were produced with 1).
 
 ```
-# Main experiment: 10 seeds, both protocols (Tables 4-6, Fig. 1)
+# Main experiment: 10 seeds, both protocols (Tables 4-6, Fig. 2)
 python run_main.py mqttset ../data/MQTTset ../results/main/mqttset.jsonl --seeds 0-9
 python run_main.py ids2020 ../data/MQTT-IoT-IDS2020 ../results/main/ids2020.jsonl --seeds 0-9
 
-# tcp.time_delta ablation (Table 8, Fig. 3)
+# tcp.time_delta ablation (Table 8, Fig. 4)
 python run_main.py mqttset ../data/MQTTset ../results/main/mqttset_no_timedelta.jsonl --seeds 0-4 \
     --drop tcp.time_delta --models edge_dt_depth10,mlp_ce,mlp_tte32_ce
 
-# Deployment cost (Table 7)
+# Deployment cost (Table 7, Fig. 3)
 python deploy_cost2.py ../data/MQTTset ../results/main/deploy_cost_e2e.json
 
 # Summaries and figures
@@ -84,7 +128,7 @@ python summarize.py ../results/main/summary_ids2020.md ../results/main/ids2020.j
 python make_figures.py ../results/main ../results/figures
 ```
 
-`run_main.py` appends to the output file, so delete an existing `.jsonl` before re-running.
+`run_main.py` appends to its output. Use empty output paths for retraining to avoid duplicate rows.
 Latency values depend on the machine; the device-independent columns of `deploy_cost_e2e.json` do not.
 
 The paper results were produced with single-threaded LightGBM (`--n_jobs 1`). With more threads, the order of floating-point

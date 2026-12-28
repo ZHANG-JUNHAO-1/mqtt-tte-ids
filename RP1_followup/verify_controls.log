@@ -1,0 +1,19 @@
+controls 280 records, 8 contrasts checked
+setting         normalized_us_dedup  normalized_us_official  scaling_sec_dedup  scaling_sec_official
+model                                                                                               
+independent_32             0.936882                0.777719           0.951781              0.826324
+kd                         0.926176                0.774673           0.938755              0.778039
+matched_32                 0.937057                0.776071           0.939943              0.778823
+ple                        0.938987                0.779153           0.950461              0.832953
+raw                        0.929851                0.775953           0.939292              0.778501
+supervised                 0.946317                0.777508           0.956518              0.830816
+tte_32                     0.946454                0.781848           0.957591              0.830160
+               setting   left      right      mean  wins        p     holm
+normalized_us_official tte_32        ple  0.002694     8 0.019531 0.078125
+normalized_us_official tte_32 supervised  0.004339    10 0.001953 0.015625
+   normalized_us_dedup tte_32        ple  0.007467    10 0.001953 0.015625
+   normalized_us_dedup tte_32 supervised  0.000137     5 1.000000 1.000000
+  scaling_sec_official tte_32        ple -0.002793     0 0.001953 0.015625
+  scaling_sec_official tte_32 supervised -0.000656     5 0.492188 0.984375
+     scaling_sec_dedup tte_32        ple  0.007130    10 0.001953 0.015625
+     scaling_sec_dedup tte_32 supervised  0.001073     7 0.083984 0.251953

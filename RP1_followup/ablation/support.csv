@@ -1,0 +1,7 @@
+label,pooled,distinct_keys,conflicting_keys,excluded_conflict_rows,retained
+legitimate,165463,23,2,62609,21
+dos,130233,82145,7,36942,82138
+bruteforce,14501,49,29,11638,20
+malformed,10924,115,30,7196,85
+slowite,9202,14,0,0,14
+flood,613,88,6,314,82

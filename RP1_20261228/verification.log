@@ -1,0 +1,7 @@
+scaling official 100 runs, matched inputs and initializations, confusion metrics, six signed-rank tests and Holm adjustments OK
+scaling dedup 100 runs, matched inputs and initializations, confusion metrics, six signed-rank tests and Holm adjustments OK
+normalized official 100 runs, matched inputs and initializations, confusion metrics, six signed-rank tests and Holm adjustments OK
+normalized dedup 100 runs, matched inputs and initializations, confusion metrics, six signed-rank tests and Holm adjustments OK
+Max difference in 80 archived controls 0.0
+All normalized official tree scores match the independent payload experiment.
+All 400 training records and 24 contrasts verified.

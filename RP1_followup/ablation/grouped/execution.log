@@ -1,0 +1,48 @@
+2026-12-28T04:03:39+00:00 Loading MQTTset 60a13b8f4b6997973e35f32cbaed6e7d7efe299344f75d0d64a013eb36a25512
+2026-12-28T04:03:42+00:00 Total rows, keys, non-DoS-containing keys, multi-label keys: 107773 82390 252 30
+2026-12-28T04:03:42+00:00 seed 0 test counts [2472, 27172, 1007, 1112, 892, 72] test groups per class [2, 24818, 2, 5, 1, 9]
+2026-12-28T04:03:42+00:00 seed 1 test counts [2181, 27172, 1001, 1112, 671, 72] test groups per class [7, 24790, 19, 7, 11, 10]
+2026-12-28T04:03:42+00:00 seed 2 test counts [2199, 27172, 1002, 1111, 745, 72] test groups per class [9, 24474, 9, 31, 1, 7]
+2026-12-28T04:03:42+00:00 seed 3 test counts [2187, 27171, 1002, 1100, 892, 72] test groups per class [6, 24737, 16, 57, 1, 7]
+2026-12-28T04:03:42+00:00 seed 4 test counts [2177, 27172, 1001, 1111, 777, 72] test groups per class [10, 24529, 25, 39, 3, 53]
+2026-12-28T04:03:43+00:00 seed 0 without_time edge_dt_depth10 macro_f1 0.924615 elapsed_s 0.4
+2026-12-28T04:04:14+00:00 seed 0 without_time teacher_lgbm macro_f1 0.85738 elapsed_s 32.2
+2026-12-28T04:04:21+00:00 seed 0 without_time mlp_ce macro_f1 0.804753 elapsed_s 38.9
+2026-12-28T04:04:26+00:00 seed 0 without_time mlp_tte32_ce macro_f1 0.661375 elapsed_s 43.8
+2026-12-28T04:04:27+00:00 seed 0 with_time edge_dt_depth10 macro_f1 0.907735 elapsed_s 0.5
+2026-12-28T04:05:05+00:00 seed 0 with_time teacher_lgbm macro_f1 0.913817 elapsed_s 38.9
+2026-12-28T04:05:21+00:00 seed 0 with_time mlp_ce macro_f1 0.801208 elapsed_s 54.6
+2026-12-28T04:05:26+00:00 seed 0 with_time mlp_tte32_ce macro_f1 0.673964 elapsed_s 59.6
+2026-12-28T04:05:27+00:00 seed 1 without_time edge_dt_depth10 macro_f1 0.864101 elapsed_s 0.9
+2026-12-28T04:05:53+00:00 seed 1 without_time teacher_lgbm macro_f1 0.797078 elapsed_s 27.6
+2026-12-28T04:06:02+00:00 seed 1 without_time mlp_ce macro_f1 0.746963 elapsed_s 36.0
+2026-12-28T04:06:05+00:00 seed 1 without_time mlp_tte32_ce macro_f1 0.808176 elapsed_s 39.6
+2026-12-28T04:06:06+00:00 seed 1 with_time edge_dt_depth10 macro_f1 0.911109 elapsed_s 0.4
+2026-12-28T04:06:31+00:00 seed 1 with_time teacher_lgbm macro_f1 0.762677 elapsed_s 25.4
+2026-12-28T04:06:42+00:00 seed 1 with_time mlp_ce macro_f1 0.70234 elapsed_s 36.8
+2026-12-28T04:06:55+00:00 seed 1 with_time mlp_tte32_ce macro_f1 0.815285 elapsed_s 49.3
+2026-12-28T04:06:55+00:00 seed 2 without_time edge_dt_depth10 macro_f1 0.856916 elapsed_s 0.3
+2026-12-28T04:07:22+00:00 seed 2 without_time teacher_lgbm macro_f1 0.664831 elapsed_s 27.4
+2026-12-28T04:07:30+00:00 seed 2 without_time mlp_ce macro_f1 0.666668 elapsed_s 35.2
+2026-12-28T04:07:35+00:00 seed 2 without_time mlp_tte32_ce macro_f1 0.83358 elapsed_s 39.9
+2026-12-28T04:07:35+00:00 seed 2 with_time edge_dt_depth10 macro_f1 0.832993 elapsed_s 0.4
+2026-12-28T04:07:57+00:00 seed 2 with_time teacher_lgbm macro_f1 0.736874 elapsed_s 22.5
+2026-12-28T04:08:05+00:00 seed 2 with_time mlp_ce macro_f1 0.638612 elapsed_s 30.3
+2026-12-28T04:08:10+00:00 seed 2 with_time mlp_tte32_ce macro_f1 0.75854 elapsed_s 35.6
+2026-12-28T04:08:11+00:00 seed 3 without_time edge_dt_depth10 macro_f1 0.897507 elapsed_s 0.4
+2026-12-28T04:08:37+00:00 seed 3 without_time teacher_lgbm macro_f1 0.84717 elapsed_s 27.2
+2026-12-28T04:08:42+00:00 seed 3 without_time mlp_ce macro_f1 0.673196 elapsed_s 32.1
+2026-12-28T04:08:46+00:00 seed 3 without_time mlp_tte32_ce macro_f1 0.850233 elapsed_s 35.5
+2026-12-28T04:08:46+00:00 seed 3 with_time edge_dt_depth10 macro_f1 0.824222 elapsed_s 0.4
+2026-12-28T04:09:11+00:00 seed 3 with_time teacher_lgbm macro_f1 0.843309 elapsed_s 25.4
+2026-12-28T04:09:19+00:00 seed 3 with_time mlp_ce macro_f1 0.734834 elapsed_s 32.8
+2026-12-28T04:09:22+00:00 seed 3 with_time mlp_tte32_ce macro_f1 0.874011 elapsed_s 35.9
+2026-12-28T04:09:22+00:00 seed 4 without_time edge_dt_depth10 macro_f1 0.819359 elapsed_s 0.3
+2026-12-28T04:09:44+00:00 seed 4 without_time teacher_lgbm macro_f1 0.783087 elapsed_s 22.1
+2026-12-28T04:09:50+00:00 seed 4 without_time mlp_ce macro_f1 0.557174 elapsed_s 28.4
+2026-12-28T04:09:54+00:00 seed 4 without_time mlp_tte32_ce macro_f1 0.608546 elapsed_s 31.9
+2026-12-28T04:09:54+00:00 seed 4 with_time edge_dt_depth10 macro_f1 0.808002 elapsed_s 0.3
+2026-12-28T04:10:16+00:00 seed 4 with_time teacher_lgbm macro_f1 0.751611 elapsed_s 22.7
+2026-12-28T04:10:25+00:00 seed 4 with_time mlp_ce macro_f1 0.623318 elapsed_s 31.6
+2026-12-28T04:10:31+00:00 seed 4 with_time mlp_tte32_ce macro_f1 0.644555 elapsed_s 37.1
+2026-12-28T04:10:31+00:00 DONE

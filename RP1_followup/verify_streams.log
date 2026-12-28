@@ -1,0 +1,32 @@
+mqtt 200 records, 18 contrasts checked
+setting           row    stream
+model                          
+independent  0.811195  0.781227
+kd           0.806553  0.767970
+matched      0.809707  0.779170
+ple          0.812994  0.798911
+raw          0.804860  0.777639
+small        0.816546  0.786972
+supervised   0.811750  0.790321
+teacher      0.813692  0.787090
+tree         0.741696  0.707705
+tte          0.814700  0.796139
+    setting   left       right      mean  wins        p     holm
+       tree stream         row -0.033991     1 0.009766 0.039062
+      small stream         row -0.029573     0 0.001953 0.019531
+    teacher stream         row -0.026602     1 0.027344 0.054688
+        raw stream         row -0.027221     2 0.037109 0.054688
+    matched stream         row -0.030537     1 0.003906 0.023438
+        tte stream         row -0.018561     0 0.001953 0.019531
+independent stream         row -0.029967     0 0.001953 0.019531
+ supervised stream         row -0.021429     1 0.009766 0.039062
+        ple stream         row -0.014083     0 0.001953 0.019531
+         kd stream         row -0.038582     1 0.003906 0.023438
+     stream    tte         raw  0.018500     8 0.048828 0.292969
+     stream    tte     matched  0.016968     8 0.019531 0.136719
+     stream    tte independent  0.014912     8 0.083984 0.335938
+     stream    tte  supervised  0.005817     5 0.845703 1.000000
+     stream    tte         ple -0.002773     7 0.160156 0.480469
+     stream    tte       small  0.009166     3 0.556641 1.000000
+     stream    tte        tree  0.088434     9 0.003906 0.031250
+     stream     kd         raw -0.009668     2 0.064453 0.322266

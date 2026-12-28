@@ -1,0 +1,103 @@
+{
+  "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.5.0",
+  "pandas": "3.0.3",
+  "sklearn": "1.9.0",
+  "script_sha256": "76be500530614ea9fa336db539436432c770040823377f786e8e967416fd0ecc",
+  "features": [
+    "proto",
+    "fwd_num_pkts",
+    "bwd_num_pkts",
+    "fwd_mean_iat",
+    "bwd_mean_iat",
+    "fwd_std_iat",
+    "bwd_std_iat",
+    "fwd_min_iat",
+    "bwd_min_iat",
+    "fwd_max_iat",
+    "bwd_max_iat",
+    "fwd_mean_pkt_len",
+    "bwd_mean_pkt_len",
+    "fwd_std_pkt_len",
+    "bwd_std_pkt_len",
+    "fwd_min_pkt_len",
+    "bwd_min_pkt_len",
+    "fwd_max_pkt_len",
+    "bwd_max_pkt_len",
+    "fwd_num_bytes",
+    "bwd_num_bytes",
+    "fwd_num_psh_flags",
+    "bwd_num_psh_flags",
+    "fwd_num_rst_flags",
+    "bwd_num_rst_flags",
+    "fwd_num_urg_flags",
+    "bwd_num_urg_flags"
+  ],
+  "pattern_fields": [
+    "proto",
+    "fwd_num_pkts",
+    "bwd_num_pkts",
+    "fwd_mean_pkt_len",
+    "bwd_mean_pkt_len",
+    "fwd_std_pkt_len",
+    "bwd_std_pkt_len",
+    "fwd_min_pkt_len",
+    "bwd_min_pkt_len",
+    "fwd_max_pkt_len",
+    "bwd_max_pkt_len",
+    "fwd_num_bytes",
+    "bwd_num_bytes",
+    "fwd_num_psh_flags",
+    "bwd_num_psh_flags",
+    "fwd_num_rst_flags",
+    "bwd_num_rst_flags",
+    "fwd_num_urg_flags",
+    "bwd_num_urg_flags"
+  ],
+  "split": "Fit a depth-10 tree with all varying input fields on each non-test subset. No tuning or validation.",
+  "design": "Within dominant-class strata, permute whole non-IAT patterns and choose the prefix closest to 30% of rows. Match random controls within source file by class. No identifiers enter the model.",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "classes": [
+    "normal",
+    "mqtt_bruteforce",
+    "sparta",
+    "scan"
+  ],
+  "rows": 259379,
+  "encoding": "float32",
+  "index_definition": "Zero-based ascending ordinal in concatenated biflow CSVs, sorted by filename.",
+  "primary": "all",
+  "sensitivity": "clean",
+  "classes_present_per_source": [
+    [
+      0,
+      1
+    ],
+    [
+      0
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      2
+    ]
+  ]
+}

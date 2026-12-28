@@ -1,0 +1,20 @@
+Split hash, count, fold, overlap checks passed 0
+Split hash, count, fold, overlap checks passed 1
+Split hash, count, fold, overlap checks passed 2
+Split hash, count, fold, overlap checks passed 3
+Split hash, count, fold, overlap checks passed 4
+Split hash, count, fold, overlap checks passed 5
+Split hash, count, fold, overlap checks passed 6
+Split hash, count, fold, overlap checks passed 7
+Split hash, count, fold, overlap checks passed 8
+Split hash, count, fold, overlap checks passed 9
+                           seen_stream_frac  fit_overlap_frac  fit_or_val_overlap_frac  novel_n
+protocol space    columns                                                                      
+stream   unscaled all               0.00000          0.575125                 0.592993  42745.8
+                  no_time           0.00000          0.642358                 0.705208  30612.4
+         scaled   all               0.00000          0.576735                 0.595023  42529.6
+                  no_time           0.00000          0.642358                 0.705208  30612.4
+row      unscaled all               0.99996          0.700634                 0.702829  31031.9
+                  no_time           0.99996          0.769316                 0.772349  23730.8
+         scaled   all               0.99996          0.703502                 0.705674  30725.0
+                  no_time           0.99996          0.769316                 0.772349  23730.8

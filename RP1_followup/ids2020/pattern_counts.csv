@@ -1,0 +1,9 @@
+dataset,label,n,groups,largest,second
+all,normal,188378,269,40614,18864
+all,mqtt_bruteforce,14544,13967,214,210
+all,sparta,14116,13854,3,3
+all,scan,42341,26,21873,19841
+clean,normal,177894,268,40614,18864
+clean,mqtt_bruteforce,14544,13967,214,210
+clean,sparta,14116,13854,3,3
+clean,scan,88,25,33,17

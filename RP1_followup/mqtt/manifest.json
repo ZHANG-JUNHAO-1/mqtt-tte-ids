@@ -1,0 +1,88 @@
+{
+ "paths": {
+  "stream.py": "ed7f3f7332040bd0465f391e7565ec0abc20b304a918cb762074c86f80c9b970",
+  "prepare.py": "6bd368801915300abc63e8633843338d826060a9a3817e66bad5063cc2f8c342",
+  "common.py": "ceb20ba4337821ab79b330e21938128c3f52a75e5f61798720f4c66c619d2610",
+  "encoding/encoders.py": "7d6d3e3b9a85ff5a284696036655d443de489b0e43d74cc417ac4fa8aab42989"
+ },
+ "python": "3.13.18",
+ "libs": {
+  "torch": "2.15.0",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "scipy": "1.18.1",
+  "lightgbm": "4.7.0",
+  "scikit-learn": "1.9.1"
+ },
+ "sources": {
+  "original_src/data.py": "9fb770b4e3b61123ce8a7246754dfacd6cfa95e4da408dc5cd93938f8f09f148",
+  "original_src/train.py": "c6343f5017535d6c96da661fa8678e38d17497af76b3473c0655b454d61cc36f",
+  "original_src/models.py": "39bbc0e39aa4229e7841f47e507c2a38d68724694f94d988a5424f9c013c24e7",
+  "matched_mlp.py": "f9a3506aa9b1ec6aecf3fe806e787f5c80f56fc0d5316f1a911805cd51116221",
+  "alternative_encoders.py": "9820b5ca2ba2d25d206e06fba1278e4de7bbb69a1004312001d3fb2c68f9ac34",
+  "original_src/tte.py": "8141fd9d2f317546ea17d5b491a87c927165d9930c3cf2f250683ceb4ebf5574"
+ },
+ "reduced_data": {
+  "MQTTset/Data/FINAL_CSV/train70_reduced.csv": "f41d52cc3d46efb32bac9a219a125a3061b70143a0d44265eed5774c543d49aa",
+  "MQTTset/Data/FINAL_CSV/test30_reduced.csv": "a5f68e0b76c4f6069dbb405164003a53ffab8076e1d8194e4ca3e6da2b5d3b7d"
+ },
+ "training": {
+  "epochs": 60,
+  "lr": 0.002,
+  "wd": 0.0001,
+  "bs": 512,
+  "patience": 12
+ },
+ "panel": {
+  "panel_sha256": "95e2df4cf62042a27a980fd6a34be2c1f9716e419c89696b8ae0d451382bd797",
+  "source_script": "a903302a2047100f9f18fbaff4a776cca1c907702cc00b01374ebca7bcd48fc4",
+  "split_script": "6bd368801915300abc63e8633843338d826060a9a3817e66bad5063cc2f8c342",
+  "n": 329700,
+  "inventory": "2d20c474370c9b69eb1528be32908c3570ff831476b56f8131555e3ddf1ad3ac",
+  "counts": [
+   164850,
+   130223,
+   14501,
+   10924,
+   9202
+  ],
+  "sha256": {
+   "legitimate_1w.csv": "0f4d4efe7e7d2e23e0d2978ec03d05e64d2f7bcc1284e65bf21e1bb703634449",
+   "malaria.csv": "da998001a8422e952f4cf9d55dc011025df6143e05c60f65b238beae967ec79c",
+   "bruteforce.csv": "7c8b60b1d8908b9b934da9b2c1cdf7963f7fa124944689276ae5155f0c637efe",
+   "malformed.csv": "205a9af1677605ae2cfda0759a84065af535b0cf65279cbf0f7558f15d9cde2b",
+   "slowite.csv": "5fc04fd8837b71f9897180c1058dba7540164426aabd53da04ca8e8fc1c2106e",
+   "flood.csv": "a2db82ddf1a6176f1c2bcd35045defc71bd12fe5babdd93a9531659377bd3552"
+  }
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "protocols": [
+  "stream",
+  "row"
+ ],
+ "models": [
+  "tree",
+  "small",
+  "teacher",
+  "raw",
+  "matched",
+  "tte",
+  "independent",
+  "supervised",
+  "ple",
+  "kd"
+ ],
+ "design": "Five-class capture panel. Ten fixed, matched test counts per class. Stream validation reserves the nearest prefix to 10 percent per class among eight random orders, leaving >=4 fitting streams per class. Row arm matches each validation count. Train only nonconstant features. Microseconds before signed log1p. k=32, 64/32, also parameter-matched plain model. KD OOF by stream on stream arm. No tuning using test. Novel exact vectors absent from fitting and validation pooled; subgroup diagnostics only.",
+ "tests": "Exploratory two-sided exact signed-rank tests. Holm within two families: stream minus row for all 10 models; stream TTE minus raw/matched/independent/supervised/PLE/small/tree and KD minus raw. Rows and streams overlap across seeds. No cross-network claims."
+}

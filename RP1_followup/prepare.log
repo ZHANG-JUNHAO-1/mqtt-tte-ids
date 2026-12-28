@@ -1,0 +1,8 @@
+Verified capture dos 130223 130223 15
+Verified capture bruteforce 14501 14501 1430
+Verified capture malformed 10924 10924 902
+Verified capture slowite 9202 9202 1024
+Verified capture flood 613 613 1
+Verified capture legitimate 11915716 164850 10
+All ten stream test partitions match the archived IDs.
+Prepared 329700 6714512

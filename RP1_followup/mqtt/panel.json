@@ -1,0 +1,22 @@
+{
+  "panel_sha256": "95e2df4cf62042a27a980fd6a34be2c1f9716e419c89696b8ae0d451382bd797",
+  "source_script": "a903302a2047100f9f18fbaff4a776cca1c907702cc00b01374ebca7bcd48fc4",
+  "split_script": "6bd368801915300abc63e8633843338d826060a9a3817e66bad5063cc2f8c342",
+  "n": 329700,
+  "inventory": "2d20c474370c9b69eb1528be32908c3570ff831476b56f8131555e3ddf1ad3ac",
+  "counts": [
+    164850,
+    130223,
+    14501,
+    10924,
+    9202
+  ],
+  "sha256": {
+    "legitimate_1w.csv": "0f4d4efe7e7d2e23e0d2978ec03d05e64d2f7bcc1284e65bf21e1bb703634449",
+    "malaria.csv": "da998001a8422e952f4cf9d55dc011025df6143e05c60f65b238beae967ec79c",
+    "bruteforce.csv": "7c8b60b1d8908b9b934da9b2c1cdf7963f7fa124944689276ae5155f0c637efe",
+    "malformed.csv": "205a9af1677605ae2cfda0759a84065af535b0cf65279cbf0f7558f15d9cde2b",
+    "slowite.csv": "5fc04fd8837b71f9897180c1058dba7540164426aabd53da04ca8e8fc1c2106e",
+    "flood.csv": "a2db82ddf1a6176f1c2bcd35045defc71bd12fe5babdd93a9531659377bd3552"
+  }
+}

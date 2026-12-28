@@ -1,0 +1,56 @@
+{
+  "classes": [
+    "legitimate",
+    "dos",
+    "bruteforce",
+    "malformed",
+    "slowite",
+    "flood"
+  ],
+  "units": "seconds",
+  "payload": "historical",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "method": "Pool train70 then test30. Group on encoded features except tcp.time_delta. Remove all multi-label groups and retain first row of each single-label group. Restore only that row\u2019s original time in the paired control. Fit-only feature mask, scaling, teacher and thresholds. Validation-selected teacher configuration. Each arm starts its network with the seed set before initialization.",
+  "split": "Stratified 30% test, 10% of remainder for validation. Paired rows in both arms.",
+  "purpose": "Descriptive sensitivity diagnostic. Extremely small minority classes. Not a drop-in replacement of Table 8 or an independent generalization estimate.",
+  "models": [
+    "edge_dt_depth10",
+    "teacher_lgbm",
+    "mlp_ce",
+    "mlp_tte32_ce"
+  ],
+  "hyperparameters": {
+    "epochs": 60,
+    "patience": 12,
+    "bs": 512,
+    "lr": 0.002,
+    "wd": 0.0001
+  },
+  "source": {
+    "data.py": "9fb770b4e3b61123ce8a7246754dfacd6cfa95e4da408dc5cd93938f8f09f148",
+    "train.py": "c6343f5017535d6c96da661fa8678e38d17497af76b3473c0655b454d61cc36f",
+    "models.py": "39bbc0e39aa4229e7841f47e507c2a38d68724694f94d988a5424f9c013c24e7",
+    "tte.py": "8141fd9d2f317546ea17d5b491a87c927165d9930c3cf2f250683ceb4ebf5574"
+  },
+  "data": {
+    "MQTTset/Data/FINAL_CSV/train70_reduced.csv": "f41d52cc3d46efb32bac9a219a125a3061b70143a0d44265eed5774c543d49aa",
+    "MQTTset/Data/FINAL_CSV/test30_reduced.csv": "a5f68e0b76c4f6069dbb405164003a53ffab8076e1d8194e4ca3e6da2b5d3b7d"
+  },
+  "python": "3.13.18",
+  "versions": {
+    "pandas": "3.0.5",
+    "torch": "2.15.0",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1"
+  },
+  "script": "d0ca1db2533c20bc2c1720043f36426725d48d02e6f4306d0e2df1a938d90bf8",
+  "threads": 1
+}

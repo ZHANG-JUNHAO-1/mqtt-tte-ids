@@ -1,0 +1,28 @@
+# MQTTset: timing ablation with feature-vector isolation
+
+These two supplemental checks address the possibility that deleting time after splitting can reintroduce identical feature vectors across partitions. Both use the original payload parser and seconds before signed log1p, matching the original Table 8 convention. Both compare the same held-out rows with and without `tcp.time_delta`. They assess different populations and must be reported separately.
+
+## Methods
+
+1. **Drop first** (this directory). Pool train70 then test30 in file order. Exclude the time column when forming keys on the encoded input fields. Discard every key with two or more labels and retain the first row of each remaining key. This retains exactly the rows from drop-first deduplication. For the paired with-time control only, recover the timestamp interval from that same first row. The first occurrence is a deterministic representative, not a random sample of the group's time distribution. Use the original stratified 70/30 split, then stratify 10% of the development portion into validation. Every arm shares the same rows and split. The resulting 82,360 examples include 82,138 DoS examples. Tiny minority counts make the six-class Macro-F1 unstable. Use this as a diagnostic, not as a direct substitute for estimates from the original population.
+2. **Keep all cleaned rows and hold out entire non-time patterns** (`grouped/`). Start from the 107,773 original full-feature cleaned rows. Use all non-time fields after float32 conversion and signed log1p as a grouping key. Keep the 30 multi-label patterns intact on one side each. In total, 82,390 distinct groups remain. The 252 patterns with a non-DoS row are assigned jointly. From 16,384 seeded candidate partitions, select the one minimizing the sum, across the five non-DoS classes and three partitions, of squared errors in within-class allocation fractions divided by target fraction (0.63/0.07/0.30). Require support for all classes in each partition and preserve fit-time variability for features that vary only in rare groups. Improve this objective through four seeded passes of single-group moves. Shuffle the remaining 82,138 DoS-only keys and choose cumulative split points nearest the remaining target counts. All five partitions are set before training. No predictions or model scores enter the split algorithm. During design, a support-only dry run exposed one split with a collision from dropping a constant column, motivating the variability safeguard. The four optimization passes improved class allocation in pre-training dry runs.
+3. In both studies, choose nonconstant fields on the fit subset only. Train scaling statistics, LightGBM models, and threshold encoders on fit data only. Pick one of the original three teacher weighting configurations on validation Macro-F1. Refit classifier and encoder specifications in each arm. Evaluate depth-10 decision tree, selected LightGBM, cross-entropy 64/32 MLP, and cross-entropy TTE-32 MLP. Hyperparameters match the original model specification. Seed the neural network before initialization and training. The with-time and without-time models have different input dimensions, so common seeds do not imply identical weights. All work is CPU only and single-threaded.
+4. For each seed and arm, check all three pairwise partition intersections of raw float32, scaled and TTE-augmented inputs. Check both arms share original row identities and labels. Recompute metrics from confusion matrices. Report means, sample standard deviations and paired differences over seeds 0–4. The contrast `tte_minus_mlp` is the Macro-F1 difference within an arm, and its `delta_mean` is the mean of (TTE minus MLP with time) minus (TTE minus MLP without time).
+
+## Reproduction
+
+Set ROOT to the directory containing MQTTset/Data/FINAL_CSV and mqtt-tte-ids/src. The source modules in the existing repository are used read-only. The optional --src can point to another directory containing those exact four modules. Run in the ablation folder with the environment versions recorded in manifest.json. To preserve the existing logs and outputs, send a fresh run to empty output folders.
+
+```text
+python -I -B -u run_ablation.py --root ROOT --out new_direct
+python -I -B summarize.py --out new_direct
+python -I -B -u grouped/run_ablation.py --root ROOT --out new_grouped
+python -I -B summarize.py --out new_grouped
+```
+
+The first invocation for each experiment creates a manifest and per-arm JSON files. A restart with the same inputs and settings skips completed arms. The original runs write into this directory and grouped/, respectively. Each run has execution.log, support.csv, manifest.json, results/, scores.csv, pairs.csv, overlap.csv, summary.csv and verification.log. In the grouped run, split_*.json includes partition size, group count, class allocation and assignment hashes. In JSON, per-class lists and confusion matrices use manifest class order. Rows of each matrix denote true labels.
+
+## Interpretation limits
+
+These checks rule out exact overlap of the recorded model input vectors under the specified partitions. Similar but nonidentical input vectors, related sessions and capture-specific effects can still cross these splits. Pattern isolation and TCP stream isolation test different conditions. The benchmark uses pooled features and labels to define populations, including prior conflict removal and stratification. This is not an online filtering rule. Repeated splits share observations. Group-level support can be small even when packet counts are large. No population-level inferential claims are made.
+
