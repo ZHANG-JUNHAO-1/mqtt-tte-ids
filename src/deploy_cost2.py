@@ -11,6 +11,7 @@ Usage: python deploy_cost2.py <MQTTset root> <out.json>
 """
 import json
 import os
+import platform
 import sys
 import tempfile
 import time
@@ -170,7 +171,8 @@ for name, model in [("lgbm_small_50x15", small), ("lgbm_teacher_300x63", teacher
     bench(name, p, dict(trees=ntree, nodes=nnode, comparisons=round(apl, 1),
                         approx_kb=round(nnode * 16 / 1024, 1)))
 
-res["_note"] = ("x86 cloud CPU, ONNX Runtime 1.x, 1 thread, batch 1, 5 rounds x 3000 runs after 300 warm-up runs, median round reported; "
+cpu = platform.processor() or platform.machine() or "unspecified"
+res["_note"] = (f"CPU: {cpu}, ONNX Runtime 1.x, 1 thread, batch 1, 5 rounds x 3000 runs after 300 warm-up runs, median round reported; "
                 "input = raw feature vector; NN graphs include preprocessing and TTE encoding. "
                 "approx_kb for trees assumes 16 bytes per node (feature id, threshold, two child ids/leaf value).")
 json.dump(res, open(OUT, "w"), indent=2)

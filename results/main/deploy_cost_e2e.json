@@ -70,5 +70,5 @@
     "comparisons": 7296.3,
     "approx_kb": 2808.0
   },
-  "_note": "x86 cloud CPU, ONNX Runtime 1.x, 1 thread, batch 1, 5 rounds x 3000 runs after 300 warm-up runs, median round reported; input = raw feature vector; NN graphs include preprocessing and TTE encoding. approx_kb for trees assumes 16 bytes per node (feature id, threshold, two child ids/leaf value)."
+  "_note": "AMD Ryzen 7 7800X3D, ONNX Runtime 1.x, 1 thread, batch 1, 5 rounds x 3000 runs after 300 warm-up runs, median round reported; input = raw feature vector; NN graphs include preprocessing and TTE encoding. approx_kb for trees assumes 16 bytes per node (feature id, threshold, two child ids/leaf value)."
 }
